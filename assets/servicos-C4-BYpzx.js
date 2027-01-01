@@ -1,2 +1,0 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/Servicos-kYsTTaDg.js","assets/jsx-runtime-Cltr0gcK.js","assets/ui-ZIBORuW0.js","assets/index-D4tMeZfk.js","assets/pencil-CQ6wChUc.js"])))=>i.map(i=>d[i]);
-import{i as e,n as t,t as n}from"./jsx-runtime-Cltr0gcK.js";import{t as r}from"./index-D4tMeZfk.js";var i=e(t()),a=n(),o=(0,i.lazy)(()=>r(()=>import(`./Servicos-kYsTTaDg.js`),__vite__mapDeps([0,1,2,3,4]))),s=()=>(0,a.jsx)(o,{});export{s as component};
