@@ -1,0 +1,27 @@
+name: Descompactar dist
+on:
+  push:
+    paths:
+      - ".github/workflows/descompactar.yml"
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descompactar e publicar na raiz
+        run: |
+          set -e
+          mkdir -p /tmp/dist
+          unzip -o instrutor-de-bolso-dist-pages.zip -d /tmp/dist
+          if [ -d /tmp/dist/dist ]; then SRC=/tmp/dist/dist; else SRC=/tmp/dist; fi
+          rsync -a --exclude='.github' "$SRC"/ ./
+          echo '{"version":"8.5"}' > version.json
+          rm -f instrutor-de-bolso-dist-pages.zip
+          rm -f .github/workflows/descompactar.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publica conteudo do site na raiz v8.5" || echo "sem mudancas"
+          git push
