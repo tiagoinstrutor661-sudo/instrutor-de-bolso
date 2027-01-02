@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/CalculadoraDesconto-y_sMI-Yw.js","assets/jsx-runtime-Cltr0gcK.js","assets/index-Dmq-DVOA.js","assets/ui-C7l2VcGF.js","assets/copy-BULrF6QH.js","assets/input-VmDJEbVE.js"])))=>i.map(i=>d[i]);
+import{i as e,n as t,t as n}from"./jsx-runtime-Cltr0gcK.js";import{t as r}from"./index-Dmq-DVOA.js";var i=e(t()),a=n(),o=(0,i.lazy)(()=>r(()=>import(`./CalculadoraDesconto-y_sMI-Yw.js`),__vite__mapDeps([0,1,2,3,4,5]))),s=()=>(0,a.jsx)(o,{});export{s as component};
