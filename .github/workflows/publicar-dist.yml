@@ -1,0 +1,39 @@
+name: Publicar dist
+
+on:
+  push:
+    paths:
+      - "instrutor-de-bolso-dist-pages.zip"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extrair ZIP e publicar na raiz
+        run: |
+          set -e
+          test -f instrutor-de-bolso-dist-pages.zip
+          rm -rf /tmp/dist
+          mkdir -p /tmp/dist
+          unzip -q instrutor-de-bolso-dist-pages.zip -d /tmp/dist
+          INDEX=$(find /tmp/dist -name index.html -printf '%d %p\n' | sort -n | head -n 1 | cut -d' ' -f2-)
+          test -n "$INDEX"
+          SRC=$(dirname "$INDEX")
+          echo "Origem do dist: $SRC"
+          find "$SRC" -maxdepth 2 -type f | sort
+          rsync -a --delete --exclude '.git' --exclude '.github' --exclude '.nojekyll' --exclude 'instrutor-de-bolso-dist-pages.zip' "$SRC"/ ./
+          rm -f instrutor-de-bolso-dist-pages.zip
+          cat version.json || true
+          echo
+          VER=$(python3 -c "import json; print(json.load(open('version.json'))['version'])" 2>/dev/null || echo "nova")
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Sem mudancas"; exit 0; fi
+          git commit -m "Publica conteudo do site na raiz v$VER"
+          git push
