@@ -1,1 +1,0 @@
-import{t as e}from"./jsx-runtime-Cltr0gcK.js";import{m as t,p as n}from"./ui-2Gw9Qbcc.js";var r=e();function i(){return(0,r.jsx)(n,{titulo:`Contrato`,children:(0,r.jsx)(t,{children:`Em construção`})})}export{i as default};

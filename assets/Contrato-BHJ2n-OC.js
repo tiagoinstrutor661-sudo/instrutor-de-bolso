@@ -1,1 +1,0 @@
-import{t as e}from"./jsx-runtime-Cltr0gcK.js";import{p as t}from"./ui-iSzePCvU.js";import{n}from"./ContratoAluno-DB6ubUpA.js";var r=e();function i(){return(0,r.jsx)(t,{titulo:`Contrato`,children:(0,r.jsx)(n,{})})}export{i as default};
