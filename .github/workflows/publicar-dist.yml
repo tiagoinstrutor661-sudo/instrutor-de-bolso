@@ -26,7 +26,7 @@ jobs:
           SRC=$(dirname "$INDEX")
           echo "Origem do dist: $SRC"
           find "$SRC" -maxdepth 2 -type f | sort
-          rsync -a --delete --exclude '.git' --exclude '.github' --exclude '.nojekyll' --exclude 'instrutor-de-bolso-dist-pages.zip' "$SRC"/ ./
+          rsync -a --delete --exclude '.git' --exclude '.github' --exclude '.nojekyll' --exclude 'version.json' --exclude 'instrutor-de-bolso-dist-pages.zip' "$SRC"/ ./
           rm -f instrutor-de-bolso-dist-pages.zip
           cat version.json || true
           echo
